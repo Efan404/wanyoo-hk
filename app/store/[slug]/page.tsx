@@ -206,10 +206,17 @@ export default function StorePage() {
       if (codeType === "SEAT") {
         const status =
           refNo && statusMap[refNo] !== undefined ? statusMap[refNo] : -1;
-        let fill = "#10b981"; // idle
-        if (status === 1) fill = "#ef4444";
-        else if (status === 2) fill = "#f59e0b";
-        else if (status === 3) fill = "#6b7280";
+        let fill = "rgba(16,185,129,0.75)"; // idle
+        if (status === 1) fill = "rgba(239,68,68,0.75)";
+        else if (status === 2) fill = "rgba(245,158,11,0.75)";
+        else if (status === 3) fill = "rgba(107,114,128,0.75)";
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        // Counter-rotate the label so it always reads upright
+        const textTransform = rotate
+          ? `rotate(${-rotate}, ${cx}, ${cy})`
+          : undefined;
+        const fontSize = Math.max(10, Math.min(w, h) * 0.38);
         return (
           <g key={el.id}>
             <rect
@@ -226,15 +233,16 @@ export default function StorePage() {
             />
             {w > 20 && h > 20 && label && (
               <text
-                x={x + w / 2}
-                y={y + h / 2}
+                x={cx}
+                y={cy}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                fill="#d1d5db"
-                fontSize={10}
+                fill="#ffffff"
+                fontSize={fontSize}
+                fontWeight="bold"
                 fontFamily="var(--font-geist-sans), system-ui, sans-serif"
                 pointerEvents="none"
-                transform={transformAttr}
+                transform={textTransform}
               >
                 {label}
               </text>
@@ -265,7 +273,8 @@ export default function StorePage() {
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fill="#9ca3af"
-                fontSize={12}
+                fontSize={14}
+                fontWeight="bold"
                 fontFamily="var(--font-geist-sans), system-ui, sans-serif"
                 pointerEvents="none"
                 transform={transformAttr}
@@ -448,7 +457,7 @@ export default function StorePage() {
                 {initialLoading ? (
                   <Skeleton className="h-96 w-full" />
                 ) : (
-                  <div className="relative h-96 w-full bg-muted/40">
+                  <div className="relative h-[520px] w-full bg-muted/40">
                     <div className="w-full h-full overflow-hidden">
                     <TransformWrapper
                       ref={transformRef}
@@ -476,8 +485,8 @@ export default function StorePage() {
                         <svg
                           viewBox={`${minX} ${minY} ${width} ${height}`}
                           xmlns="http://www.w3.org/2000/svg"
-                          width={width > height ? 384 * (width / height) : 384}
-                          height={width > height ? 384 : 384 * (height / width)}
+                          width={width > height ? 520 * (width / height) : 520}
+                          height={width > height ? 520 : 520 * (height / width)}
                         >
                           <g>{svgContent}</g>
                         </svg>
