@@ -212,10 +212,6 @@ export default function StorePage() {
         else if (status === 3) fill = "rgba(107,114,128,0.75)";
         const cx = x + w / 2;
         const cy = y + h / 2;
-        // Counter-rotate the label so it always reads upright
-        const textTransform = rotate
-          ? `rotate(${-rotate}, ${cx}, ${cy})`
-          : undefined;
         const fontSize = Math.max(10, Math.min(w, h) * 0.38);
         return (
           <g key={el.id}>
@@ -242,7 +238,6 @@ export default function StorePage() {
                 fontWeight="bold"
                 fontFamily="var(--font-geist-sans), system-ui, sans-serif"
                 pointerEvents="none"
-                transform={textTransform}
               >
                 {label}
               </text>
